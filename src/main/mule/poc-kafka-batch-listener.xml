@@ -8,10 +8,14 @@
 	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
 http://www.mulesoft.org/schema/mule/kafka http://www.mulesoft.org/schema/mule/kafka/current/mule-kafka.xsd
 http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<!-- Keep groupId fixed. Without it the connector creates a group with a random name at every
+		start, so the committed offsets are never used again. -->
 	<kafka:consumer-config name="KafkaConnection-2"
 		doc:name="Apache Kafka Consumer configuration-2"
 		doc:id="86bb6752-c50d-4b61-8f72-25abc6962707">
 		<kafka:consumer-plaintext-connection
+			groupId="poc-batch-manual-commit"
+			autoOffsetReset="EARLIEST"
 			recordLimit="20" 
 			isolationLevel="READ_COMMITTED"
 			fetchMaximumWaitTimeout="10" 
@@ -32,6 +36,8 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 		doc:name="Apache Kafka Consumer configuration"
 		doc:id="efea7ea4-9b79-4ae1-9625-af46e908a284">
 		<kafka:consumer-plaintext-connection
+			groupId="poc-batch-auto-commit"
+			autoOffsetReset="EARLIEST"
 			recordLimit="20" 
 			isolationLevel="READ_COMMITTED"
 			fetchMaximumWaitTimeout="10" 
